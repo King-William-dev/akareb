@@ -25,7 +25,7 @@ import { addInquiry, loadCatalogItems, loadGoats, loadSettings } from '@/lib/sto
 import type { CatalogItem, Goat, SiteSettings } from '@/lib/types';
 import { formatUgx, goatEnquiryMessage, productEnquiryMessage, whatsappUrl } from '@/lib/whatsapp';
 
-const goatImage = images.goatHero;
+const heroImage = images.heroBoerGoats;
 const poultryImage = images.poultry;
 const visibleGoats = (list: Goat[]): Goat[] =>
   list.filter((goat) => goat.is_available).sort((a, b) => Number(b.featured) - Number(a.featured));
@@ -74,22 +74,59 @@ function App() {
     setContactStatus('Thank you. WhatsApp should open with your enquiry ready to send — it is also saved on this device.');
   };
 
+  const navLinks = [
+    { label: 'Home', href: '#home' },
+    { label: 'About Us', href: '#about' },
+    { label: 'Our Products', href: '#products' },
+    { label: 'Goat Sales', href: '#goats' },
+    { label: 'Poultry', href: '#products' },
+    { label: 'Fisheries', href: '#products' },
+    { label: 'Pastures', href: '#products' },
+    { label: 'Consultancy', href: '#products' },
+    { label: 'Internships', href: '#internships' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
   const categories = useMemo(() => ['All goats', ...Array.from(new Set(goats.map((goat) => goat.category)))], [goats]);
   const filteredGoats = activeCategory === 'All goats' ? goats : goats.filter((goat) => goat.category === activeCategory);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#2b211b]">
-      <header className="sticky top-0 z-40 border-b border-[#2b211b]/10 bg-[#fbfaf7]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href="#home" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}><BrandMark /><div><p className="font-display text-lg font-bold leading-none tracking-tight sm:text-xl">AKAREB</p><p className="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] text-[#237346]">Breeders Ltd.</p></div></a>
-          <nav className="hidden items-center gap-6 lg:flex">{['About', 'Products', 'Goat sales', 'Internships', 'Contact'].map((label) => <a key={label} href={`#${label === 'Goat sales' ? 'goats' : label.toLowerCase()}`} className="text-sm font-semibold text-[#6c625b] transition hover:text-[#237346]">{label}</a>)}<button onClick={openAdmin} className="rounded-full border border-[#2b211b]/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2b211b] transition hover:border-[#237346] hover:text-[#237346]">Admin</button></nav>
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="rounded-full bg-[#f2eee7] p-2.5 lg:hidden" aria-label="Open menu">{mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}</button>
-        </div>
-        {mobileMenuOpen && <nav className="border-t border-[#2b211b]/10 bg-[#fbfaf7] px-5 py-4 lg:hidden"><div className="flex flex-col gap-1">{['About', 'Products', 'Goat sales', 'Internships', 'Contact'].map((label) => <a key={label} href={`#${label === 'Goat sales' ? 'goats' : label.toLowerCase()}`} onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-semibold text-[#6c625b] hover:bg-[#f2eee7]">{label}</a>)}<button onClick={() => { setMobileMenuOpen(false); openAdmin(); }} className="mt-2 flex items-center justify-between rounded-xl bg-[#2b211b] px-3 py-3 text-left text-sm font-semibold text-white">Manage this website <ArrowRight size={16} /></button></div></nav>}
-      </header>
 
       <main>
-        <section id="home" className="relative isolate overflow-hidden bg-[#2b211b] text-white"><div className="absolute inset-0 -z-10 bg-cover bg-center opacity-35" style={{ backgroundImage: `url(${goatImage})` }} /><div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#2b211b] via-[#2b211b]/85 to-[#2b211b]/25" /><div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:py-28 lg:grid-cols-[1.02fr_.98fr] lg:px-8 lg:py-36"><div className="animate-rise"><div className="mb-7 flex items-center gap-3 text-[#d3a33f]"><span className="h-px w-12 bg-[#d3a33f]" /><span className="text-xs font-bold uppercase tracking-[0.24em]">Obilai · Soroti City</span></div><h1 className="max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-7xl">Where quality <span className="text-[#d3a33f]">hatches</span> & thrives.</h1><p className="mt-7 max-w-xl text-base leading-8 text-white/75 sm:text-lg">Quality livestock, superior genetics and sustainable agricultural solutions for farmers, entrepreneurs and institutions across Uganda.</p><div className="mt-9 flex flex-col gap-3 sm:flex-row"><a href="#goats" className="group flex items-center justify-center gap-3 rounded-full bg-[#d3a33f] px-6 py-3.5 text-sm font-bold text-[#2b211b] transition hover:bg-[#edc86d]">Explore goat sales <ArrowRight size={17} className="transition group-hover:translate-x-1" /></a><a href={whatsappUrl('Hello AKAREB BREEDERS LTD. I would like to learn more about your livestock and agricultural services.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-3 rounded-full border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10"><MessageCircle size={17} /> WhatsApp us</a></div><div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6 text-sm text-white/65"><span><strong className="mr-2 text-white">01</strong> Superior genetics</span><span><strong className="mr-2 text-white">02</strong> Practical advice</span><span><strong className="mr-2 text-white">03</strong> Trusted service</span></div></div><div className="hidden justify-end lg:flex"><div className="relative h-[510px] w-[390px] rotate-2 overflow-hidden rounded-[11rem_11rem_1.5rem_1.5rem] border-8 border-white/10 shadow-2xl"><img src={goatImage} alt="Boer goats in a green farm pasture" className="h-full w-full object-cover" /><div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-[#fbfaf7]/95 p-5 text-[#2b211b] shadow-lg"><div className="flex items-center gap-3"><div className="rounded-full bg-[#eaf5ee] p-2 text-[#237346]"><Award size={18} /></div><div><p className="text-[10px] font-bold uppercase tracking-wider text-[#8b8179]">Our promise</p><p className="font-display text-lg font-bold">Healthy stock. Honest guidance.</p></div></div></div></div></div></div></section>
+        <section id="home" className="relative isolate flex min-h-[94svh] flex-col overflow-hidden bg-[#14291D] text-white lg:min-h-[88vh]">
+          <img src={heroImage} alt="Healthy Boer goats grazing on a green pasture at AKAREB BREEDERS LTD" className="hero-zoom absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center] lg:object-center" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#14291D]/95 via-[#14291D]/70 to-[#14291D]/20" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#14291D]/85 via-transparent to-[#14291D]/45" />
+          <header className="relative z-20">
+            <div className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-4 px-5 py-4 lg:px-8">
+              <a href="#home" className="flex min-w-0 items-center gap-3" onClick={() => setMobileMenuOpen(false)}><BrandMark /><span className="min-w-0"><span className="block font-display text-lg font-bold leading-none tracking-tight text-white sm:text-xl">AKAREB</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.22em] text-[#C6A15B]">Breeders Ltd.</span></span></a>
+              <nav className="hidden items-center gap-4 lg:flex" aria-label="Primary">{navLinks.map((link) => <a key={link.label} href={link.href} className="whitespace-nowrap text-[12px] font-semibold tracking-wide text-[#F8F6F0]/80 transition hover:text-[#C6A15B]">{link.label}</a>)}</nav>
+              <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                <a href={whatsappUrl('Hello AKAREB BREEDERS LTD. I would like to make an enquiry.')} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-[#C6A15B] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#14291D] transition hover:bg-[#dcbd85] sm:inline-flex"><MessageCircle size={15} /> WhatsApp Enquiry</a>
+                <button onClick={openAdmin} className="hidden rounded-full border border-white/25 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#F8F6F0]/80 transition hover:border-[#C6A15B] hover:text-white md:block">Manage</button>
+                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="rounded-full border border-white/20 bg-white/10 p-2.5 text-white backdrop-blur transition hover:bg-white/20 lg:hidden" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen}>{mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}</button>
+              </div>
+            </div>
+            {mobileMenuOpen && <nav className="absolute inset-x-4 top-full z-30 max-h-[72svh] overflow-y-auto rounded-2xl border border-white/15 bg-[#14291D]/95 p-3 shadow-2xl backdrop-blur-xl sm:inset-x-5 lg:hidden" aria-label="Mobile"><div className="flex flex-col">{navLinks.map((link) => <a key={link.label} href={link.href} onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-semibold text-[#F8F6F0]/85 transition hover:bg-white/10 hover:text-white">{link.label}</a>)}<a href={whatsappUrl('Hello AKAREB BREEDERS LTD. I would like to make an enquiry.')} target="_blank" rel="noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#C6A15B] px-4 py-3 text-sm font-bold text-[#14291D]"><MessageCircle size={16} /> WhatsApp Enquiry</a><button onClick={() => { setMobileMenuOpen(false); openAdmin(); }} className="mt-2 flex items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 text-sm font-semibold text-white">Manage this website <ArrowRight size={15} /></button></div></nav>}
+          </header>
+          <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-16 pt-14 sm:pb-20 lg:px-8 lg:pb-24 lg:pt-20">
+            <div className="max-w-2xl">
+              <p className="animate-rise flex items-center gap-3 text-[#C6A15B]"><span className="h-px w-10 shrink-0 bg-[#C6A15B] sm:w-12" /><span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#F8F6F0]/90 sm:text-xs">AKAREB BREEDERS LTD | QUALITY LIVESTOCK & AGRICULTURE</span></p>
+              <h1 className="animate-rise mt-6 font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl" style={{ animationDelay: '120ms' }}>Building <span className="text-[#C6A15B]">Quality Livestock.</span><br />Growing <span className="italic text-[#C6A15B]">Sustainable Agriculture.</span></h1>
+              <p className="animate-rise mt-6 max-w-xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9" style={{ animationDelay: '240ms' }}>Discover quality Boer goats, superior livestock breeding, poultry, fisheries and sustainable agricultural solutions. We are committed to empowering farmers through quality genetics, innovation and practical agricultural excellence.</p>
+              <div className="animate-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '360ms' }}>
+                <a href="#goats" className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#C6A15B] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#14291D] shadow-lg shadow-black/20 transition hover:bg-[#dcbd85]">Explore Our Goats <ArrowRight size={16} className="transition group-hover:translate-x-1" /></a>
+                <a href="#contact" className="inline-flex items-center justify-center gap-3 rounded-full border border-[#F8F6F0]/40 bg-white/5 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white backdrop-blur transition hover:border-[#F8F6F0] hover:bg-white/10">Contact Our Team</a>
+              </div>
+              <ul className="animate-rise mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm font-semibold text-[#F8F6F0]/85" style={{ animationDelay: '480ms' }}>
+                <li className="flex items-center gap-2.5"><Award size={17} className="text-[#C6A15B]" /> Quality Livestock Breeding</li>
+                <li className="flex items-center gap-2.5"><Sprout size={17} className="text-[#C6A15B]" /> Sustainable Agriculture</li>
+                <li className="flex items-center gap-2.5"><Users size={17} className="text-[#C6A15B]" /> Farmer Empowerment</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <section className="border-b border-[#2b211b]/10 bg-white"><div className="mx-auto grid max-w-7xl divide-y divide-[#2b211b]/10 px-5 py-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8"><Stat value="01" label="Quality breeding" detail="Selected livestock & inputs" /><Stat value="02" label="Integrated farming" detail="From feed to farm planning" /><Stat value="03" label="Local expertise" detail="Rooted in Soroti City" /></div></section>
 

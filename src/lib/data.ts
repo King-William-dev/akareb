@@ -11,6 +11,7 @@ export const COMPANY = {
 } as const;
 
 export const images = {
+  heroBoerGoats: '/images/hero-boer-goats.jpg',
   goatHero: '/images/goat-1.jpg',
   goat1: '/images/goat-1.jpg',
   goat2: '/images/goat-2.jpg',

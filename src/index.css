@@ -23,6 +23,14 @@ button { cursor: pointer; }
   .text-balance { text-wrap: balance; }
   .animate-rise { animation: rise 700ms ease both; }
   .animate-fade { animation: fade 500ms ease both; }
+  .hero-zoom { animation: heroZoom 8s ease-out both; }
+}
+
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom { animation: none; }
+  .animate-rise, .animate-fade { animation: none; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
