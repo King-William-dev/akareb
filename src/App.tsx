@@ -204,7 +204,7 @@ function App() {
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
-                <SectionKicker>What we do</SectionKicker>
+                <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.22em] text-[#237346]">What we do</p>
                 <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#2b211b] sm:text-4xl lg:text-5xl">
                   Solutions that move farms forward.
                 </h2>
