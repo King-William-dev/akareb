@@ -6,7 +6,7 @@ import {
   BookOpen,
   Check,
   CircleCheck,
-  FlaskConical,
+  Leaf,
   Mail,
   MapPin,
   Menu,
@@ -130,7 +130,75 @@ function App() {
 
         <section className="border-b border-[#2b211b]/10 bg-white"><div className="mx-auto grid max-w-7xl divide-y divide-[#2b211b]/10 px-5 py-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8"><Stat value="01" label="Quality breeding" detail="Selected livestock & inputs" /><Stat value="02" label="Integrated farming" detail="From feed to farm planning" /><Stat value="03" label="Local expertise" detail="Rooted in Soroti City" /></div></section>
 
-        <section id="about" className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8"><div className="grid gap-14 lg:grid-cols-[.82fr_1.18fr] lg:items-center"><div><SectionKicker>Our story</SectionKicker><h2 className="mt-4 max-w-lg font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Growing a better future, one farm at a time.</h2><p className="mt-6 max-w-xl text-base leading-8 text-[#6c625b]">AKAREB BREEDERS LTD is an agricultural enterprise in Obilai, Omodoi, bringing together responsible Boer goat breeding, poultry, fisheries, black soldier fly farming, premium pastures and practical consultancy.</p><p className="mt-4 max-w-xl text-base leading-8 text-[#6c625b]">We work with farmers, young entrepreneurs and institutions who want to turn good agricultural ideas into healthy, sustainable businesses.</p><a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#237346] hover:text-[#1a5a36]">Talk to the farm team <ArrowRight size={16} /></a></div><div className="grid gap-4 sm:grid-cols-2"><ValueCard icon={<TrendingUp size={20} />} title="Our mission" text="To be a centre of excellence for superior livestock and crop genetics, empowering youth and rural communities through sustainable breeding and reliable markets." /><ValueCard icon={<Sprout size={20} />} title="Our vision" text="To build a thriving, integrated agri-enterprise renowned for quality breeding, sustainable farming and fresh, hygienically packaged produce." /><ValueCard icon={<Users size={20} />} title="Inclusive growth" text="Creating enterprise, employment and access to productive assets for youth, women and farming families." /><ValueCard icon={<FlaskConical size={20} />} title="Circular farming" text="Turning organic waste into feed and value through eco-friendly, resource-smart agricultural practices." /></div></div></section>
+        <section id="about" className="mx-auto max-w-7xl px-5 pt-16 pb-20 sm:pt-20 sm:pb-28 lg:px-8">
+          <div className="grid gap-14 lg:grid-cols-[.82fr_1.18fr] lg:items-start">
+            <div>
+              <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.22em] text-[#237346]">OUR STORY</p>
+              <h2 className="mt-3 max-w-lg font-display text-3xl font-bold leading-tight tracking-tight text-[#2b211b] sm:text-4xl lg:text-5xl">
+                Growing a better future, one farm at a time.
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-8 text-[#6c625b]">
+                AKAREB BREEDERS LTD is an agricultural enterprise in Obilai, Omodoi, bringing together responsible
+                Boer goat breeding, poultry, fisheries, black soldier fly farming, premium pastures and practical
+                consultancy.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-8 text-[#6c625b]">
+                We work with farmers, young entrepreneurs and institutions who want to turn good agricultural ideas
+                into healthy, sustainable businesses.
+              </p>
+              <a
+                href="#contact"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#237346] hover:text-[#1a5a36]"
+              >
+                Talk to the farm team <ArrowRight size={16} />
+              </a>
+            </div>
+            <div className="space-y-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <CoreValueCard
+                  icon={<TrendingUp size={28} />}
+                  iconBg="bg-[#237346]"
+                  iconColor="text-white"
+                  title="Our mission"
+                  text="To be a centre of excellence for superior livestock and crop genetics, empowering youth and rural communities through sustainable breeding and reliable markets."
+                />
+                <CoreValueCard
+                  icon={<Sprout size={28} />}
+                  iconBg="bg-[#d3a33f]"
+                  iconColor="text-[#14291D]"
+                  title="Our vision"
+                  text="To build a thriving, integrated agri-enterprise renowned for quality breeding, sustainable farming and fresh, hygienically packaged produce."
+                />
+              </div>
+              <div>
+                <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.22em] text-[#237346]">OUR CORE VALUES</p>
+                <div className="mt-6 grid gap-5 sm:grid-cols-3">
+                  <CoreValueCard
+                    icon={<Award size={28} />}
+                    iconBg="bg-[#237346]"
+                    iconColor="text-white"
+                    title="Superior Breed Quality & Innovation"
+                    text="Committed to sourcing, developing, and supplying the best-quality animal breeds (Boer goats, poultry, fish) and high-yielding plant/pasture varieties to boost agricultural productivity."
+                  />
+                  <CoreValueCard
+                    icon={<Users size={28} />}
+                    iconBg="bg-[#d3a33f]"
+                    iconColor="text-[#14291D]"
+                    title="Inclusive Community & Youth Empowerment"
+                    text="Driving enterprise creation, job opportunities, and assets access for youth, women, and local farming families to uplift livelihoods across Teso and beyond."
+                  />
+                  <CoreValueCard
+                    icon={<Leaf size={28} />}
+                    iconBg="bg-[#0f766e]"
+                    iconColor="text-white"
+                    title="Sustainability & Circular Farming"
+                    text="Achieving full farm integration through eco-friendly practices such as black soldier fly waste conversion and optimized feed production to reduce cost and promote environmental stewardship."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section id="products" className="bg-[#f2eee7] py-20 sm:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><SectionKicker>What we do</SectionKicker><h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">Solutions that move farms forward.</h2></div><p className="max-w-sm text-sm leading-7 text-[#6c625b]">One trusted partner for the animals, inputs and insight behind a productive farm.</p></div><div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{catalogItems.map((item, index) => <ServiceCard key={item.id} item={item} index={index} />)}</div></div></section>
 
@@ -158,7 +226,7 @@ function App() {
 function BrandMark() { return <div className="h-11 w-11 overflow-hidden rounded-lg border-2 border-[#2b211b] bg-white shadow-sm"><img src="/logo%20copy.jpeg" alt="AKAREB logo" className="h-full w-full object-cover object-top" /></div>; }
 function SectionKicker({ children, light = false }: { children: string; light?: boolean }) { return <p className={`text-xs font-bold uppercase tracking-[0.22em] ${light ? 'text-[#d3a33f]' : 'text-[#237346]'}`}>{children}</p>; }
 function Stat({ value, label, detail }: { value: string; label: string; detail: string }) { return <div className="flex items-start gap-4 px-0 sm:px-7 first:sm:pl-0"><span className="font-display text-2xl font-bold text-[#d3a33f]">{value}</span><div><p className="font-bold">{label}</p><p className="mt-1 text-sm text-[#8b8179]">{detail}</p></div></div>; }
-function ValueCard({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) { return <div className="rounded-2xl border border-[#2b211b]/10 bg-white p-5 transition hover:-translate-y-1 hover:shadow-lg"><div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#eaf5ee] text-[#237346]">{icon}</div><h3 className="mt-5 font-display text-xl font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#6c625b]">{text}</p></div>; }
+function CoreValueCard({ icon, iconBg, iconColor, title, text }: { icon: React.ReactNode; iconBg: string; iconColor: string; title: string; text: string }) { return <div className="rounded-2xl border border-[#2b211b]/10 bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl"><div className={`flex h-14 w-14 items-center justify-center rounded-xl ${iconBg} ${iconColor}`}>{icon}</div><h3 className="mt-5 font-display text-lg font-bold text-[#2b211b]">{title}</h3><p className="mt-3 text-sm leading-7 text-[#6c625b]">{text}</p></div>; }
 function ServiceCard({ item, index }: { item: CatalogItem; index: number }) { return <article className="group overflow-hidden rounded-2xl bg-white transition hover:-translate-y-1 hover:shadow-xl"><a href="#contact" className="block"><div className="relative h-48 overflow-hidden"><img src={item.image_url} alt={item.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /><div className="absolute left-4 top-4 rounded-full bg-[#fbfaf7]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#237346]">0{index + 1} · {item.kind}</div></div><div className="p-5 pb-0"><p className="text-xs font-semibold uppercase tracking-wider text-[#8b8179]">{item.category}</p><h3 className="mt-2 font-display text-2xl font-bold">{item.name}</h3><p className="mt-2 text-sm leading-6 text-[#6c625b]">{item.description}</p></div></a><div className="flex items-center justify-between px-5 pb-5 pt-4"><a href="#contact" className="inline-flex items-center gap-2 text-sm font-bold text-[#237346]">Learn more <ArrowRight size={15} className="transition group-hover:translate-x-1" /></a><a href={whatsappUrl(productEnquiryMessage(item))} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#237346] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#1a5a36]"><MessageCircle size={13} /> Enquire</a></div></article>; }
 function MiniFeature({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) { return <div className="flex flex-1 flex-col justify-end rounded-2xl border border-[#2b211b]/10 bg-[#f2eee7] p-7"><div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dcecdf] text-[#237346]">{icon}</div><h3 className="mt-10 font-display text-2xl font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#6c625b]">{text}</p></div>; }
 function GoatCard({ goat, onSelect }: { goat: Goat; onSelect: () => void }) { return <article className="group overflow-hidden rounded-2xl bg-[#3b2d24] transition hover:-translate-y-1 hover:bg-[#49372b] hover:shadow-2xl"><button onClick={onSelect} className="block w-full text-left"><div className="relative h-64 overflow-hidden"><img src={goat.image_url} alt={`${goat.name}, ${goat.age_range}`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /><div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#3b2d24] to-transparent" /><div className="absolute left-4 top-4 rounded-full bg-[#dcecdf] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#237346]">{goat.status}</div></div><div className="p-5"><div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-[#d3a33f]">{goat.category}</p><h3 className="mt-2 font-display text-2xl font-bold">{goat.name}</h3></div><ArrowRight size={19} className="mt-1 text-white/40 transition group-hover:translate-x-1 group-hover:text-[#d3a33f]" /></div><div className="mt-4 grid grid-cols-2 gap-3 border-y border-white/10 py-3 text-xs text-white/55"><span><strong className="block text-white/85">Age</strong>{goat.age_range}</span><span><strong className="block text-white/85">Sex</strong>{goat.sex}</span></div><div className="mt-4 flex items-center justify-between"><p className="font-bold text-[#d3a33f]">{formatUgx(goat.price_ugx)}</p><span className="text-xs font-semibold text-white/60">View details</span></div></div></button></article>; }
