@@ -139,12 +139,12 @@ function App() {
               </h2>
               <p className="mt-6 max-w-xl text-base leading-8 text-[#6c625b]">
                 AKAREB BREEDERS LTD is an agricultural enterprise in Obilai, Omodoi, bringing together responsible
-                Boer goat breeding, poultry, fisheries, black soldier fly farming, premium pastures and practical
+                Boer goat breeding, poultry, fish and black soldier fly farming, premium pastures and practical
                 consultancy.
               </p>
               <p className="mt-4 max-w-xl text-base leading-8 text-[#6c625b]">
-                We work with farmers, young entrepreneurs and institutions who want to turn good agricultural ideas
-                into healthy, sustainable businesses.
+                We partner with farmers, young entrepreneurs and institutions who want to turn good agricultural ideas
+                into SMART climate-sustainable businesses.
               </p>
               <a
                 href="#contact"
@@ -171,7 +171,7 @@ function App() {
                 />
               </div>
               <div>
-                <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.22em] text-[#237346]">OUR CORE VALUES</p>
+                <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.12em] text-[#237346]">OUR CORE VALUES</p>
                 <div className="mt-6 grid gap-5 sm:grid-cols-3">
                   <CoreValueCard
                     icon={<Award size={28} />}
