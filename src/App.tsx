@@ -171,7 +171,7 @@ function App() {
                 />
               </div>
               <div>
-                <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.12em] text-[#237346]">OUR CORE VALUES</p>
+                <p className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight tracking-tight text-[#237346]">OUR CORE VALUES</p>
                 <div className="mt-6 grid gap-5 sm:grid-cols-3">
                   <CoreValueCard
                     icon={<Award size={28} />}
@@ -200,7 +200,33 @@ function App() {
           </div>
         </section>
 
-        <section id="products" className="bg-[#f2eee7] py-20 sm:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><SectionKicker>What we do</SectionKicker><h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">Solutions that move farms forward.</h2></div><p className="max-w-sm text-sm leading-7 text-[#6c625b]">One trusted partner for the animals, inputs and insight behind a productive farm.</p></div><div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{catalogItems.map((item, index) => <ServiceCard key={item.id} item={item} index={index} />)}</div></div></section>
+        <section id="products" className="bg-[#f2eee7] py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div>
+                <SectionKicker>What we do</SectionKicker>
+                <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#2b211b] sm:text-4xl lg:text-5xl">
+                  Solutions that move farms forward.
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-7 text-[#6c625b]">
+                One trusted partner for the animals, inputs and insight behind a productive farm.
+              </p>
+            </div>
+            <div className="mt-12">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {catalogItems.slice(0, 4).map((item, index) => (
+                  <ServiceCard key={item.id} item={item} index={index} />
+                ))}
+              </div>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:col-start-2 lg:col-end-5">
+                {catalogItems.slice(4, 7).map((item, index) => (
+                  <ServiceCard key={item.id} item={item} index={index + 4} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8"><div className="grid gap-5 lg:grid-cols-[1.3fr_.7fr]"><div className="group relative min-h-[380px] overflow-hidden rounded-[2rem] bg-[#2b211b] text-white"><img src={poultryImage} alt="Poultry on a farm" className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-[#2b211b] via-[#2b211b]/30 to-transparent" /><div className="relative flex min-h-[380px] flex-col justify-end p-7 sm:p-10"><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d3a33f]">A farm built for impact</p><h3 className="mt-3 max-w-xl font-display text-3xl font-bold sm:text-4xl">Better genetics. Better practices. Better returns.</h3><p className="mt-4 max-w-lg text-sm leading-7 text-white/75">Our integrated approach connects responsible breeding with the everyday realities of feeding, managing and growing a successful enterprise.</p></div></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1"><MiniFeature icon={<Tractor size={20} />} title="Farm planning" text="Clear, practical steps from idea to operation." /><MiniFeature icon={<BookOpen size={20} />} title="Knowledge that travels" text="Hands-on guidance for confident decisions." /></div></div></section>
 

@@ -23,6 +23,8 @@ export const images = {
   blackSoldierFly: '/images/black-soldier-fly.jpg',
   pasture: '/images/pasture.jpg',
   consultancy: '/images/consultancy.jpg',
+  goatBreeding: '/images/goat-1.jpg',
+  organicManure: '/images/organic-manure.jpg',
 } as const;
 
 export const defaultSettings: SiteSettings = {
@@ -186,8 +188,18 @@ export const defaultGoats: Goat[] = [
 
 export const defaultCatalogItems: CatalogItem[] = [
   {
+    id: 'goat-breeding',
+    name: 'Goat Breeding',
+    kind: 'product',
+    category: 'Livestock breeding',
+    description:
+      'Superior Boer goat genetics and breeding programmes for productive, resilient herds.',
+    image_url: images.goatBreeding,
+    is_published: true,
+  },
+  {
     id: 'poultry',
-    name: 'Poultry',
+    name: 'Poultry Farmig',
     kind: 'product',
     category: 'Poultry production',
     description:
@@ -196,10 +208,10 @@ export const defaultCatalogItems: CatalogItem[] = [
     is_published: true,
   },
   {
-    id: 'fisheries',
-    name: 'Fisheries',
+    id: 'fish-farming',
+    name: 'Fish Farming',
     kind: 'product',
-    category: 'Fish farming',
+    category: 'Aquaculture',
     description:
       'Fingerlings and hands-on support for farmers building resilient fish enterprises.',
     image_url: images.fish,
@@ -223,6 +235,16 @@ export const defaultCatalogItems: CatalogItem[] = [
     description:
       'Pasture varieties and forage solutions that keep livestock growing strong.',
     image_url: images.pasture,
+    is_published: true,
+  },
+  {
+    id: 'organic-manure-production',
+    name: 'Organic Manure Production',
+    kind: 'product',
+    category: 'Soil fertility',
+    description:
+      'Nutrient-rich organic compost and manure to restore soil health and boost crop yields.',
+    image_url: images.organicManure,
     is_published: true,
   },
   {
