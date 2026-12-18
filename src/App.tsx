@@ -144,7 +144,7 @@ function App() {
               </p>
               <p className="mt-4 max-w-xl text-base leading-8 text-[#6c625b]">
                 We partner with farmers, young entrepreneurs and institutions who want to turn good agricultural ideas
-                into SMART climate-sustainable businesses.
+                into climate Smart sustainable businesses.
               </p>
               <a
                 href="#contact"
