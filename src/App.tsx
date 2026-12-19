@@ -26,7 +26,7 @@ import type { CatalogItem, Goat, SiteSettings } from '@/lib/types';
 import { formatUgx, goatEnquiryMessage, productEnquiryMessage, whatsappUrl } from '@/lib/whatsapp';
 
 const heroImage = images.heroBoerGoats;
-const poultryImage = images.poultry;
+const poultryImage = images.heroBoerGoats;
 const visibleGoats = (list: Goat[]): Goat[] =>
   list.filter((goat) => goat.is_available).sort((a, b) => Number(b.featured) - Number(a.featured));
 
@@ -77,12 +77,8 @@ function App() {
   const navLinks = [
     { label: 'Home', href: '#home' },
     { label: 'About Us', href: '#about' },
+    { label: 'What We Do', href: '#products' },
     { label: 'Our Products', href: '#products' },
-    { label: 'Goat Sales', href: '#goats' },
-    { label: 'Poultry', href: '#products' },
-    { label: 'Fisheries', href: '#products' },
-    { label: 'Pastures', href: '#products' },
-    { label: 'Consultancy', href: '#products' },
     { label: 'Internships', href: '#internships' },
     { label: 'Contact', href: '#contact' },
   ];
@@ -171,7 +167,7 @@ function App() {
                 />
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight tracking-tight text-[#237346]">OUR CORE VALUES</p>
+                <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.22em] text-[#237346]">OUR CORE VALUES</p>
                 <div className="mt-6 grid gap-5 sm:grid-cols-3">
                   <CoreValueCard
                     icon={<Award size={28} />}
@@ -200,7 +196,7 @@ function App() {
           </div>
         </section>
 
-        <section id="products" className="bg-[#f2eee7] py-20 sm:py-28">
+        <section id="products" className="bg-[#f2eee7] pt-12 pb-20 sm:pt-16 sm:pb-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
@@ -228,7 +224,7 @@ function App() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8"><div className="grid gap-5 lg:grid-cols-[1.3fr_.7fr]"><div className="group relative min-h-[380px] overflow-hidden rounded-[2rem] bg-[#2b211b] text-white"><img src={poultryImage} alt="Poultry on a farm" className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-[#2b211b] via-[#2b211b]/30 to-transparent" /><div className="relative flex min-h-[380px] flex-col justify-end p-7 sm:p-10"><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d3a33f]">A farm built for impact</p><h3 className="mt-3 max-w-xl font-display text-3xl font-bold sm:text-4xl">Better genetics. Better practices. Better returns.</h3><p className="mt-4 max-w-lg text-sm leading-7 text-white/75">Our integrated approach connects responsible breeding with the everyday realities of feeding, managing and growing a successful enterprise.</p></div></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1"><MiniFeature icon={<Tractor size={20} />} title="Farm planning" text="Clear, practical steps from idea to operation." /><MiniFeature icon={<BookOpen size={20} />} title="Knowledge that travels" text="Hands-on guidance for confident decisions." /></div></div></section>
+        <section className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8"><div className="grid gap-5 lg:grid-cols-[1.3fr_.7fr]"><div className="group relative min-h-[380px] overflow-hidden rounded-[2rem] bg-[#2b211b] text-white"><img src={poultryImage} alt="Boer goats grazing on a green pasture at AKAREB BREEDERS LTD" className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-[#2b211b] via-[#2b211b]/30 to-transparent" /><div className="relative flex min-h-[380px] flex-col justify-end p-7 sm:p-10"><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d3a33f]">A farm built for impact</p><h3 className="mt-3 max-w-xl font-display text-3xl font-bold sm:text-4xl">Better genetics. Better practices. Better returns.</h3><p className="mt-4 max-w-lg text-sm leading-7 text-white/75">Our integrated approach connects responsible breeding with the everyday realities of feeding, managing and growing a successful enterprise.</p></div></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1"><MiniFeature icon={<Tractor size={20} />} title="Farm planning" text="Clear, practical steps from idea to operation." /><MiniFeature icon={<BookOpen size={20} />} title="Knowledge that travels" text="Hands-on guidance for confident decisions." /></div></div></section>
 
         <section id="goats" className="bg-[#2b211b] py-20 text-white sm:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end"><div><SectionKicker light>Goat marketplace</SectionKicker><h2 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Find the right start for your herd.</h2><p className="mt-5 max-w-xl text-base leading-8 text-white/65">Browse selected Boer goats by category. Availability changes as the farm grows, so enquire for the most current details.</p></div><a href={whatsappUrl('Hello AKAREB BREEDERS LTD. I would like to enquire about available Boer goats.')} target="_blank" rel="noreferrer" className="flex w-fit items-center gap-2 rounded-full bg-[#d3a33f] px-5 py-3 text-sm font-bold text-[#2b211b] hover:bg-[#edc86d]"><MessageCircle size={17} /> Ask about availability</a></div><div className="mt-10 flex gap-2 overflow-x-auto pb-2">{categories.map((category) => <button key={category} onClick={() => setActiveCategory(category)} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${activeCategory === category ? 'bg-white text-[#2b211b]' : 'border border-white/20 text-white/65 hover:border-white/50 hover:text-white'}`}>{category}</button>)}</div><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{filteredGoats.map((goat) => <GoatCard key={goat.id} goat={goat} onSelect={() => setSelectedGoat(goat)} />)}</div>{filteredGoats.length === 0 && <div className="rounded-2xl border border-dashed border-white/20 p-8 text-center text-white/60">No goats are currently listed in this category. Contact the farm team for upcoming stock.</div>}</div></section>
 
